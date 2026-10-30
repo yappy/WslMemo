@@ -20,6 +20,9 @@ fi
 if has_command cargo && has_command cargo-install-update; then
     cargo install-update --all
 fi
+if has_command cargo && has_command cargo-cache; then
+    cargo cache -a
+fi
 
 if has_command brew; then
     brew update
