@@ -54,7 +54,33 @@ Windows 版 python がなくても動きます。
 
 #### vhdx_compact.bat
 
+### save_clipboard_image.ps1 - クリップボードの画像を PNG に保存
+
+`Win + Shift + S` などで画像を Windows のクリップボードにコピーし、
+Windows PowerShell で `tools/` ディレクトリから実行します。
+
+```powershell
+.\save_clipboard_image.ps1
+.\save_clipboard_image.ps1 "capture.png"
+```
+
+保存先を省略すると、カレントディレクトリに `screenshot.png` を作成します。
+同名のファイルがあれば上書きします。クリップボードに画像がない場合はエラーになります。
+
 ## Linux
+
+### save_clipboard_image.sh - WSL2 から Windows のクリップボード画像を保存
+
+Windows のクリップボードに画像をコピーしたあと、WSL2 の Bash で
+`tools/` ディレクトリから実行します。`powershell.exe` を呼び出せる環境が必要です。
+
+```bash
+./save_clipboard_image.sh
+./save_clipboard_image.sh "capture.png"
+```
+
+保存先を省略すると、カレントディレクトリに `screenshot.png` を作成します。
+保存に成功すると同名のファイルを上書きします。クリップボードに画像がない場合はエラーになります。
 
 ### drop_cache.sh - ファイルシステムキャッシュを解放
 
